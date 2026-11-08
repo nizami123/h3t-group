@@ -3,7 +3,7 @@ defined('BASEPATH') or exit('No direct script access allowed');
 include_once(APPPATH . 'controllers/Auth.php');
 class Pembelian extends Auth
 {
-    
+
   public function __construct()
   {
     parent::__construct();
@@ -19,7 +19,7 @@ class Pembelian extends Auth
     $data['css'] = '<link rel="stylesheet" type="text/css" href="'.base_url('assets/css/vendors/datatables.css').'">
     <link rel="stylesheet" type="text/css" href="'.base_url('assets/css/vendors/sweetalert2.css').'">';
     $data['js'] = '<script>var base_url = "' . base_url() . '";</script>
-    <script src="' . base_url('assets/js/additional-js/pembelian.js?v=1.1') . '"></script>
+    <script src="' . base_url('assets/js/additional-js/pembelian.js?v='.time().'') . '"></script>
     <script src="' . base_url('assets/js/modalpage/validation-modal.js') . '"></script>
     <script src="' . base_url('assets/js/sweet-alert/sweetalert.min.js').'"></script>
     <script src="' . base_url('assets/js/datatable/datatables/jquery.dataTables.min.js') . '"></script>
@@ -40,7 +40,7 @@ class Pembelian extends Auth
     <script src="' . base_url('assets/js/datatable/datatable-extension/dataTables.scroller.min.js') . '"></script>
     <script src="' . base_url('assets/js/datatable/datatable-extension/custom.js') . '"></script>
     ';
-    $this->load->view('layout/base', $data);      
+    $this->load->view('layout/base', $data);
   }
   public function laporanpembelian(){
     $this->load->library('datatables');
@@ -83,7 +83,7 @@ class Pembelian extends Auth
     return print_r($this->datatables->generate());
   }
   public function cancel($id) {
-    
+
   }
 
 }

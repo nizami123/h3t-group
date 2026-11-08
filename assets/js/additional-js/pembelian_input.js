@@ -286,7 +286,31 @@ async function processIds() {
         generateid();
     });
 }
+function checkUserAccess() {
+    var jabatan = $('#data-jab').text().trim();
+    var name = $('#data-nm').text().trim();
+
+    if (jabatan === 'PIC') {
+        // 1. Rule 1: jabatan PIC can only input #barang-acc, remove others
+        $('#tab-barang-baru, #barang-baru').remove();
+        $('#tab-barang-bekas, #barang-bekas').remove();
+
+        // Activate #barang-acc tab
+        $('#barang-acc-tab').addClass('active');
+        $('#barang-acc').addClass('show active');
+    } else if (jabatan === 'ADMIN BARANG' && (name === 'KHUSNUL UMIYAH' || name === 'RODHIYAHTUL WARDA USAMI')) {
+        // 2. Rule 2: ADMIN BARANG with name KHUSNUL UMIYAH or RODHIYAHTUL WARDA USAMI can only input #barang-bekas and #barang-acc
+        $('#tab-barang-baru, #barang-baru').remove();
+
+        // Activate #barang-bekas tab
+        $('#barang-baru-tab').removeClass('active');
+        $('#barang-bekas-tab').addClass('active');
+        $('#barang-bekas').addClass('show active');
+    }
+}
+
 $(document).ready(function () {
+    checkUserAccess();
     getselect();
     setInterval(updateDateTime, 1000);
     addmb();

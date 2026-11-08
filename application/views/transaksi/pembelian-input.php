@@ -33,9 +33,9 @@
                       <div class="card-body custom-input col-xl-12">
                         <!-- Menu Tab Barang Baru & Bekas -->
                         <ul class="nav nav-tabs" id="icon-tab" role="tablist">
-                          <li class="nav-item"><a class="nav-link active txt-primary" id="barang-baru-tab" data-bs-toggle="tab" href="#barang-baru" role="tab" aria-controls="barang-baru" aria-selected="true"><i class="icofont icofont-archive"></i>Barang Baru</a></li>
-                          <li class="nav-item"><a class="nav-link txt-primary" id="barang-bekas-tab" data-bs-toggle="tab" href="#barang-bekas" role="tab" aria-controls="barang-bekas" aria-selected="false"><i class="icofont icofont-archive"></i>Barang Bekas</a></li>
-                          <li class="nav-item"><a class="nav-link txt-primary" id="barang-acc-tab" data-bs-toggle="tab" href="#barang-acc" role="tab" aria-controls="barang-acc" aria-selected="false"><i class="icofont icofont-archive"></i>Barang Aksesoris</a></li>
+                          <li class="nav-item" id="tab-barang-baru"><a class="nav-link active txt-primary" id="barang-baru-tab" data-bs-toggle="tab" href="#barang-baru" role="tab" aria-controls="barang-baru" aria-selected="true"><i class="icofont icofont-archive"></i>Barang Baru</a></li>
+                          <li class="nav-item" id="tab-barang-bekas"><a class="nav-link txt-primary" id="barang-bekas-tab" data-bs-toggle="tab" href="#barang-bekas" role="tab" aria-controls="barang-bekas" aria-selected="false"><i class="icofont icofont-archive"></i>Barang Bekas</a></li>
+                          <li class="nav-item" id="tab-barang-acc"><a class="nav-link txt-primary" id="barang-acc-tab" data-bs-toggle="tab" href="#barang-acc" role="tab" aria-controls="barang-acc" aria-selected="false"><i class="icofont icofont-archive"></i>Barang Aksesoris</a></li>
                         </ul>
                         <!-- Isi Form Konten-->
                         <div class="tab-content" id="icon-tabContent">
@@ -83,7 +83,7 @@
                                   </div>
 
                                   <div class="col-3 position-relative">
-                                    <label class="form-label" for="mbpProduk">Harga MBP</label>
+                                    <label class="form-label" for="mbpProduk">Harga MDP</label>
                                     <input class="form-control" id="mbpbaru" type="text" name="mbpbaru" placeholder="Masukkan Harga MBP" aria-label="mbpProduk" onkeyup="formatRupiah(this)" required="">
                                   </div>
 

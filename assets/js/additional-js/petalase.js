@@ -177,7 +177,7 @@ function table_etalase() {
                         }
                     }
                 },
-                (jabatan === 'ADMIN BARANG' && name=="MEY" || jabatan === 'ADMIN BARANG' && name=="SITI MUSDALIFAH" || jabatan === 'OWNER' ? {
+                {
                     "text": 'Update', // Font Awesome icon for refresh
                     "attr": {
                         "id": "update" // Set the ID attribute
@@ -232,8 +232,8 @@ function table_etalase() {
                             });
                         }
                     }
-                } : null)
-            ].filter(Boolean)
+                }
+            ]
 
     });
     $('#table-etalase').on('change', '.checkbox-class', function() {
@@ -247,7 +247,7 @@ function table_etalase() {
         var inputMarField = $('#'+ inputMar);
         var inputCbField = $('#'+ inputCb);
         var inputMdpField = $('#'+ inputMdp);
-        jabatan === 'ADMIN BARANG' && name=="MEY" || jabatan === 'ADMIN BARANG' && name=="SITI MUSDALIFAH" || jabatan === 'OWNER' ? inputField.prop('disabled', !this.checked) : inputField.prop('disabled', true);
+        jabatan === 'ADMIN BARANG' && name=="KHUSNUL UMIYAH" || jabatan === 'ADMIN BARANG' && name=="RODHIYAHTUL WARDA USAMI" || jabatan === 'ADMIN BARANG' && name=="MEY" || jabatan === 'ADMIN BARANG' && name=="SITI MUSDALIFAH" || jabatan === 'OWNER' ? inputField.prop('disabled', !this.checked) : inputField.prop('disabled', true);
         jabatan === 'ADMIN BARANG' && name=="MEY" || jabatan === 'ADMIN BARANG' && name=="SITI MUSDALIFAH" || jabatan === 'OWNER' ? inputMdpField.prop('disabled', !this.checked) : inputMdpField.prop('disabled', true);
         // inputField.prop('disabled', !this.checked);
         inputPubField.prop('disabled', !this.checked);

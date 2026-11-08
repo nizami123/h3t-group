@@ -298,7 +298,7 @@
                     </a>
                     <ul class="sidebar-submenu">
                         <!-- <li class="idaf"><a class="idaf" href="<?=base_url()?>daftar-inventori">Daftar Inventori</a></li> -->
-                        <?php if ($jab=='OWNER' || $jab=='Finance' || $jab=='ADMIN BARANG' || $jab=='PIC') { ?>
+                        <?php if ($jab=='OWNER' || $jab=='Finance' || $jab=='ADMIN BARANG') { ?>
                         <li class="ibm"><a class="ibm" href="<?=base_url()?>barang-masuk">Barang Gudang</a></li>
                         <li class="ibk"><a class="ibk" href="<?=base_url()?>barang-keluar">Barang Cabang</a></li>
                         <?php } ?>
