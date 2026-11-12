@@ -192,20 +192,39 @@ function table_etalase() {
                             var pubInputId = 'checkbox-' + row.id_keluar + '-pub';
                             var marInputId = 'checkbox-' + row.id_keluar + '-mar';
                             var cbInputId = 'checkbox-' + row.id_keluar + '-cb';
-                            var mdpValue = $('#' + mdpInputId).val().replace(/\D/g, '');
-                            var hppValue = $('#' + hppInputId).val().replace(/\D/g, '');
-                            var pubValue = $('#' + pubInputId).val().replace(/\D/g, '');
-                            var marValue = $('#' + marInputId).val();
-                            var cbValue = $('#' + cbInputId).val().replace(/\D/g, '');
-                            checkedData.push({
+
+                            var $mdpInput = $('#' + mdpInputId);
+                            var $hppInput = $('#' + hppInputId);
+                            var $pubInput = $('#' + pubInputId);
+                            var $marInput = $('#' + marInputId);
+                            var $cbInput = $('#' + cbInputId);
+
+                            var dataObj = {
                                 idk: row.id_keluar,
-                                idm: row.id_masuk,
-                                emdp: parseFloat(mdpValue),
-                                ehpp: parseFloat(hppValue),
-                                ehj: parseFloat(pubValue),
-                                emg: marValue,
-                                ecb: parseFloat(cbValue),
-                            });
+                                idm: row.id_masuk
+                            };
+
+                            if (!$mdpInput.is(':disabled')) {
+                                var mdpValue = $mdpInput.val();
+                                dataObj.emdp = mdpValue ? parseFloat(mdpValue.replace(/\D/g, '')) : 0;
+                            }
+                            if (!$hppInput.is(':disabled')) {
+                                var hppValue = $hppInput.val();
+                                dataObj.ehpp = hppValue ? parseFloat(hppValue.replace(/\D/g, '')) : 0;
+                            }
+                            if (!$pubInput.is(':disabled')) {
+                                var pubValue = $pubInput.val();
+                                dataObj.ehj = pubValue ? parseFloat(pubValue.replace(/\D/g, '')) : 0;
+                            }
+                            if (!$marInput.is(':disabled')) {
+                                dataObj.emg = $marInput.val();
+                            }
+                            if (!$cbInput.is(':disabled')) {
+                                var cbValue = $cbInput.val();
+                                dataObj.ecb = cbValue ? parseFloat(cbValue.replace(/\D/g, '')) : 0;
+                            }
+
+                            checkedData.push(dataObj);
                         });
                         if (checkedData.length==0){
                             console.log('no data');

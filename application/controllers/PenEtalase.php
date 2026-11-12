@@ -136,25 +136,36 @@ class PenEtalase extends Auth
             foreach ($checkedData as $data) {
                 $idk = $data['idk'];
                 $idm = $data['idm'];
-                $hrg_mdp = $data['emdp'];
-                $hrg_hpp = $data['ehpp'];
-                $hrg_jual = $data['ehj'];
-                $margin = $data['emg'];
-                $hrg_cb = $data['ecb'];
 
-                $this->PenEtalase_model->update($idk, [
-                	'hrg_mdp' => $hrg_mdp,
-                    'hrg_hpp' => $hrg_hpp,
-                    'hrg_jual' => $hrg_jual,
-                    'margin' => $margin,
-                    'hrg_cashback' => $hrg_cb
-                ]);
-                $this->PenEtalase_model->updatebm($idm, [
-                	'hrg_mdp' => $hrg_mdp,
-                    'hrg_hpp' => $hrg_hpp,
-                    'hrg_jual' => $hrg_jual,
-                    'hrg_cashback' => $hrg_cb
-                ]);
+                $updateData = [];
+                $updateBm = [];
+
+                if (isset($data['emdp'])) {
+                    $updateData['hrg_mdp'] = $data['emdp'];
+                    $updateBm['hrg_mdp'] = $data['emdp'];
+                }
+                if (isset($data['ehpp'])) {
+                    $updateData['hrg_hpp'] = $data['ehpp'];
+                    $updateBm['hrg_hpp'] = $data['ehpp'];
+                }
+                if (isset($data['ehj'])) {
+                    $updateData['hrg_jual'] = $data['ehj'];
+                    $updateBm['hrg_jual'] = $data['ehj'];
+                }
+                if (isset($data['emg'])) {
+                    $updateData['margin'] = $data['emg'];
+                }
+                if (isset($data['ecb'])) {
+                    $updateData['hrg_cashback'] = $data['ecb'];
+                    $updateBm['hrg_cashback'] = $data['ecb'];
+                }
+
+                if (!empty($updateData)) {
+                    $this->PenEtalase_model->update($idk, $updateData);
+                }
+                if (!empty($updateBm)) {
+                    $this->PenEtalase_model->updatebm($idm, $updateBm);
+                }
             }
             echo json_encode(['status' => 'success']);
         } else {
