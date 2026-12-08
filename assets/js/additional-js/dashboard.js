@@ -489,10 +489,19 @@ function initLabaBersihChart() {
                         horizontalAlign: "right",
                     },
                     yaxis: {
+                        min: 0,
                         tickAmount: 6,
                         tickPlacement: "between",
                         max: function(max) {
-                            return max > 0 ? max * 3 : 1000000;
+                            var step = 50000000;
+                            var ticks = 6;
+
+                            var calculatedMax = Math.ceil(max / step) * step;
+                            if (calculatedMax === 0) {
+                                calculatedMax = step * ticks;
+                            }
+                            var span = Math.ceil(max / (step * ticks)) * (step * ticks);
+                            return span > 0 ? span : step * ticks;
                         },
                         labels: {
                             formatter: function (value) {

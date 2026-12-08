@@ -140,7 +140,7 @@ function tableLAP() {
 
                 if (rowIdx === invoices[inv].rowIdx) {
                     $cellKomisi.text(data.komisi_tr);
-                    
+
                     // Calculate total_laba for this invoice
                     var allData = api.rows().data();
                     var sumFinal = 0;
@@ -183,13 +183,13 @@ function tableLAP() {
                 className: 'btn btn-success',
                 title: 'LAPORAN BRAND',
                 exportOptions: {
-                    columns: ':visible:not(:last-child):not(:nth-last-child(1))',
+                    // columns: ':visible:not(:last-child):not(:nth-last-child(1))',
                     format: {
                         body: function (data, rowIdx, colIdx, node) {
                             if (colIdx === 20) {
                                 var rowData = tableLAP.row(rowIdx).data();
                                 var invoice = rowData.invoice_number;
-                                
+
                                 var allData = tableLAP.rows().data();
                                 var maxFinalPrice = -1;
                                 var maxRowIdx = -1;
@@ -213,7 +213,7 @@ function tableLAP() {
                             if (colIdx === 22) {
                                 var rowData = tableLAP.row(rowIdx).data();
                                 var invoice = rowData.invoice_number;
-                                
+
                                 var allData = tableLAP.rows().data();
                                 var maxFinalPrice = -1;
                                 var maxRowIdx = -1;
@@ -243,6 +243,10 @@ function tableLAP() {
                                 });
                                 var totalLaba = sumFinal - sumCost - komisi;
                                 return totalLaba < 0 ? 0 : totalLaba;
+                            }
+                            var cellText = $(node).text().trim();
+                            if (cellText) {
+                                return cellText;
                             }
                             return data;
                         }
